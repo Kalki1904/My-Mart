@@ -1,8 +1,12 @@
 package com.Mart.demo.controller;
 import com.Mart.demo.model.Delivery;
 import com.Mart.demo.model.Product;
+import com.Mart.demo.model.User;
+import com.Mart.demo.model.dto.DeliveryResponse;
+import com.Mart.demo.model.dto.UserInfo;
 import com.Mart.demo.service.DeliveryService;
 import com.Mart.demo.service.ProductService;
+import com.Mart.demo.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +24,9 @@ public class productController {
 
     @Autowired
     private DeliveryService deliveryService;
+
+    @Autowired
+    private UserService userService;
 
     @GetMapping("/products")
     public List<Product> getProducts(){
@@ -83,10 +90,12 @@ public class productController {
         }
     }
 
-    @PostMapping("/checkout/{id}")
-    public ResponseEntity<Delivery> checkOut(@PathVariable int id){
+    @PostMapping("/checkout/{pid}/{uid}")
+    public ResponseEntity<DeliveryResponse> checkOut(@PathVariable int pid, @PathVariable int uid){
         try{
-            Delivery del = deliveryService.newDelivery(id);
+            User user = userService.getUser(uid);
+            if(user==null)throw new Exception();
+            DeliveryResponse del = deliveryService.newDelivery(pid,user);
             if(del==null)throw new Exception();
             return new ResponseEntity<>(del,HttpStatus.OK);
         }catch(Exception e){

@@ -1,9 +1,11 @@
 package com.Mart.demo.model;
 
+import com.Mart.demo.model.dto.UserInfo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.antlr.v4.runtime.misc.NotNull;
 
 import java.util.Date;
 
@@ -60,7 +62,10 @@ public class Delivery {
     public void setUser(User user) {
         this.user = user;
     }
+
+    @NotNull
     @ManyToOne
+    @JoinColumn(name="user_id")
     private User user;
 }
 

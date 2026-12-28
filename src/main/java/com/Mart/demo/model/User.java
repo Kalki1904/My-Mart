@@ -24,11 +24,11 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public int getAddress() {
+    public String getAddress() {
         return address;
     }
 
-    public void setAddress(int address) {
+    public void setAddress(String address) {
         this.address = address;
     }
 
@@ -63,7 +63,7 @@ public class User {
 
     private String name;
     private int phoneNumber;
-    private int address;
+    private String address;
     private String passWord;
 
     @Column(unique = true,nullable = false)

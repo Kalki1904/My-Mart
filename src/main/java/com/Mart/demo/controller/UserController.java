@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.xml.crypto.Data;
 import java.util.List;
 
 @RestController
@@ -31,7 +32,7 @@ public class UserController {
             userService.CreateUser(user);
             return ResponseEntity.ok(new UserInfo(user.getName(), user.getEmail()));
         }catch(DataIntegrityViolationException e){
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            throw new DataIntegrityViolationException("Bad Request");
         }
 
     }
@@ -45,7 +46,7 @@ public class UserController {
     }
 
     @GetMapping("/allUsers")
-    public List<User> allUsers(){
+    public List<UserInfo> allUsers(){
         return userService.getAlluser();
     }
 }

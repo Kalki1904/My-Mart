@@ -3,6 +3,7 @@ package com.Mart.demo.service;
 
 import com.Mart.demo.model.User;
 import com.Mart.demo.model.dto.UserAuth;
+import com.Mart.demo.model.dto.UserInfo;
 import com.Mart.demo.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -39,7 +40,11 @@ public class UserService {
             }
     }
 
-    public List<User> getAlluser() {
-        return userRepo.findAll();
+    public List<UserInfo> getAlluser() {
+        return userRepo.findAll().stream().map(user -> new UserInfo(user.getName(),user.getEmail())).toList();
+    }
+
+    public User getUser(int id){
+        return userRepo.findById(id).orElse(null);
     }
 }

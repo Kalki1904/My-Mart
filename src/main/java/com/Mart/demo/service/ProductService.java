@@ -34,13 +34,22 @@ public class ProductService {
     }
     @Transactional
     public Product updateProduct(int id, Product product, MultipartFile image) throws IOException {
+        Product existing = productrepo.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Product not found"));
 
-        product.setImagename(image.getOriginalFilename());
-        product.setImageType(image.getContentType());
-        product.setImage(image.getBytes());
-        Product oldProduct = getProduct(id);
-        oldProduct = productrepo.save(product);
-        return oldProduct;
+        existing.setName(product.getName());
+        existing.setBrand(product.getBrand());
+        existing.setPrice(product.getPrice());
+        existing.setDescription(product.getDescription());
+        existing.setCategory(product.getCategory());
+        existing.setStockQuantity(product.getStockQuantity());
+
+        existing.setImagename(image.getOriginalFilename());
+        existing.setImageType(image.getContentType());
+        existing.setImage(image.getBytes());
+
+        return productrepo.save(existing);
     }
 
     public void deleteProduct(int id) {
