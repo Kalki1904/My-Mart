@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -40,5 +42,10 @@ public class UserController {
         if(user==null)return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
         String token = jwtService.generateToken(user.getEmail());
         return ResponseEntity.ok(new AuthResp(token,user.getEmail()));
+    }
+
+    @GetMapping("/allUsers")
+    public List<User> allUsers(){
+        return userService.getAlluser();
     }
 }

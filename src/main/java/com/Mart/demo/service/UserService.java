@@ -10,6 +10,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import java.util.List;
+
 
 @Service
 public class UserService {
@@ -35,5 +37,9 @@ public class UserService {
             else{
                 return null;
             }
+    }
+
+    public List<User> getAlluser() {
+        return userRepo.findAll();
     }
 }
