@@ -3,6 +3,7 @@ package com.Mart.demo.controller;
 import com.Mart.demo.model.User;
 import com.Mart.demo.model.dto.AuthResp;
 import com.Mart.demo.model.dto.UserAuth;
+import com.Mart.demo.model.dto.UserCreate;
 import com.Mart.demo.model.dto.UserInfo;
 import com.Mart.demo.service.JwtService;
 import com.Mart.demo.service.UserService;
@@ -27,10 +28,10 @@ public class UserController {
 
 
     @PostMapping("/create")
-    public ResponseEntity<UserInfo> create(@RequestBody User user){
+    public ResponseEntity<UserInfo> create(@RequestBody UserCreate user){
         try{
             userService.CreateUser(user);
-            return ResponseEntity.ok(new UserInfo(user.getName(), user.getEmail()));
+            return ResponseEntity.ok(new UserInfo(user.name(), user.email()));
         }catch(DataIntegrityViolationException e){
             throw new DataIntegrityViolationException("Bad Request");
         }

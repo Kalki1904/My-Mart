@@ -28,7 +28,7 @@ public class DeliveryService {
     public DeliveryResponse newDelivery(@PathVariable int pid , User user ){
        try{
            Product product = productService.lockProduct(pid);
-           if(product.getStockQuantity()<=0)throw new Exception();
+       if(product.getStockQuantity()<=0 || !product.isProductAvailable())throw new Exception();
            Delivery del = new Delivery();
            del.setProduct(product);
            product.setStockQuantity(product.getStockQuantity()-1);

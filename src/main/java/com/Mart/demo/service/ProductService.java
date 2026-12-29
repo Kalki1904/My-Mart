@@ -1,5 +1,6 @@
 package com.Mart.demo.service;
 import com.Mart.demo.model.Product;
+import com.Mart.demo.model.dto.ProductCreate;
 import com.Mart.demo.repo.ProductRepo;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,11 +20,23 @@ public class ProductService {
         return productrepo.findAll();
     }
 
+    @Transactional
     public Product getProduct(@PathVariable int id){
-        return productrepo.findById(id).orElse(null);
+        return productrepo.findIdlock(id);
     }
 
-    public Product addProduct(Product product, MultipartFile image) throws IOException {
+    public Product addProduct(ProductCreate productNew, MultipartFile image) throws IOException {
+
+        Product product = new Product();
+
+        product.setName(productNew.name());
+        product.setDescription(productNew.description());
+        product.setBrand(productNew.brand());
+        product.setPrice(productNew.price());
+        product.setCategory(productNew.Category());
+        product.setReleaseDate(productNew.releaseDate());
+        product.setProductAvailable(productNew.productAvailable());
+        product.setStockQuantity(productNew.stockQuantity());
 
         //This saves the image
         product.setImagename(image.getOriginalFilename());
@@ -51,11 +64,11 @@ public class ProductService {
 
         return productrepo.save(existing);
     }
-
-    public void deleteProduct(int id) {
-        productrepo.deleteById(id);
+    @Transactional
+    public void deleteProduct(Product deltedProduct) {
+        deltedProduct.setProductAvailable(false); // Tells That this product is no longer available
     }
-
+    @Transactional
     public Product lockProduct(int id){
         return productrepo.findIdlock(id);
     }

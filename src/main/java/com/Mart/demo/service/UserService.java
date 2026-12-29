@@ -3,6 +3,7 @@ package com.Mart.demo.service;
 
 import com.Mart.demo.model.User;
 import com.Mart.demo.model.dto.UserAuth;
+import com.Mart.demo.model.dto.UserCreate;
 import com.Mart.demo.model.dto.UserInfo;
 import com.Mart.demo.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,13 +22,13 @@ public class UserService {
 
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public void CreateUser(@PathVariable User user){
-
-            user.setPassWord(encoder.encode(user.getPassWord()));
+    public void CreateUser(@PathVariable UserCreate userNew){
+            User user = new User();
+            user.setPassWord(encoder.encode(userNew.password()));
         try {
             userRepo.save(user);
         }catch (DataIntegrityViolationException e){
-            throw new RuntimeException(e);
+            throw new DataIntegrityViolationException("");
         }
     }
 

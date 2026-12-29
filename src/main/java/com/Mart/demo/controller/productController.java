@@ -3,6 +3,7 @@ import com.Mart.demo.model.Delivery;
 import com.Mart.demo.model.Product;
 import com.Mart.demo.model.User;
 import com.Mart.demo.model.dto.DeliveryResponse;
+import com.Mart.demo.model.dto.ProductCreate;
 import com.Mart.demo.model.dto.UserInfo;
 import com.Mart.demo.service.DeliveryService;
 import com.Mart.demo.service.ProductService;
@@ -47,7 +48,7 @@ public class productController {
     }
 
     @PostMapping("/product")
-    public ResponseEntity<?> addProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile){
+    public ResponseEntity<?> addProduct(@RequestPart ProductCreate product, @RequestPart MultipartFile imageFile){
         Product savedproduct = null;
         try{
             savedproduct =productService.addProduct(product,imageFile);
@@ -82,7 +83,7 @@ public class productController {
     public ResponseEntity<String> deletedProduct(@PathVariable int id){
         Product deltedProduct = productService.getProduct(id);
         if(deltedProduct!=null){
-            productService.deleteProduct(id);
+            productService.deleteProduct(deltedProduct);
             return new ResponseEntity<>("Deleted",HttpStatus.OK);
         }
         else{
