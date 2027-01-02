@@ -19,7 +19,8 @@ pipeline {
             steps {
                 withCredentials([
                     string(credentialsId:'my-mart-db-username',variable:'SQL_USERNAME'),
-                    string(credentialsId:'my-mart-db-password',variable:'SQL_PASSWORD')
+                    string(credentialsId:'my-mart-db-password',variable:'SQL_PASSWORD'),
+                    string(credentialsId:'jwt-secret',variable:'JWT_SECRET')
                 ]){
                     sh 'mvn test'
                 }
