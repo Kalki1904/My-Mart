@@ -66,6 +66,23 @@ public class User {
     private String address;
     private String passWord;
 
+    public String getRoles() {
+        return roles;
+    }
+
+    public void setRoles(String roles) {
+        this.roles = roles;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    private String roles;
     @Column(unique = true,nullable = false)
     private String email;
 

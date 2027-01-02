@@ -2,12 +2,14 @@ package com.Mart.demo.service;
 
 
 import com.Mart.demo.model.User;
-import com.Mart.demo.model.dto.UserAuth;
-import com.Mart.demo.model.dto.UserCreate;
-import com.Mart.demo.model.dto.UserInfo;
+import com.Mart.demo.model.dto.userDto.UserAuth;
+import com.Mart.demo.model.dto.userDto.UserCreate;
+import com.Mart.demo.model.dto.userDto.UserDetail;
+import com.Mart.demo.model.dto.userDto.UserInfo;
 import com.Mart.demo.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +27,10 @@ public class UserService {
     public void CreateUser(@PathVariable UserCreate userNew){
             User user = new User();
             user.setPassWord(encoder.encode(userNew.password()));
+            user.setName(userNew.name());
+            user.setAddress(userNew.address());
+            user.setEmail(userNew.email());
+            user.setPhoneNumber(userNew.phone());
         try {
             userRepo.save(user);
         }catch (DataIntegrityViolationException e){
@@ -39,6 +45,12 @@ public class UserService {
             else{
                 return null;
             }
+    }
+
+    public UserDetails UserDetails(UserAuth auth){
+        User user = userRepo.findByEmail(auth.email());
+        return org.springframework.security.core.userdetails.User.withUsername(user.getEmail()).password(user.getPassWord())
+                .roles(user.getRoles()).build();
     }
 
     public List<UserInfo> getAlluser() {

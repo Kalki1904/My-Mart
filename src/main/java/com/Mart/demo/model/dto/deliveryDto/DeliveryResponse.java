@@ -1,4 +1,4 @@
-package com.Mart.demo.model.dto;
+package com.Mart.demo.model.dto.deliveryDto;
 
 public record DeliveryResponse(
         int pid,

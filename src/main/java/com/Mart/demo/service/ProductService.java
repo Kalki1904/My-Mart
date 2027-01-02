@@ -1,6 +1,6 @@
 package com.Mart.demo.service;
 import com.Mart.demo.model.Product;
-import com.Mart.demo.model.dto.ProductCreate;
+import com.Mart.demo.model.dto.productDto.ProductCreate;
 import com.Mart.demo.repo.ProductRepo;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
@@ -17,12 +16,12 @@ public class ProductService {
     private ProductRepo productrepo;
 
     public List<Product> getAllProduct() {
-        return productrepo.findAll();
+        return productrepo.findAll().stream().filter(Product::isProductAvailable).toList();
     }
 
-    @Transactional
+
     public Product getProduct(@PathVariable int id){
-        return productrepo.findIdlock(id);
+        return productrepo.findById(id).orElse(null);
     }
 
     public Product addProduct(ProductCreate productNew, MultipartFile image) throws IOException {
@@ -64,9 +63,17 @@ public class ProductService {
 
         return productrepo.save(existing);
     }
+
     @Transactional
-    public void deleteProduct(Product deltedProduct) {
-        deltedProduct.setProductAvailable(false); // Tells That this product is no longer available
+    public void deleteProduct(int id) {
+        Product deltedProduct = productrepo.findIdlock(id);
+        try {
+            if(deltedProduct==null)throw new NullPointerException("");
+            deltedProduct.setProductAvailable(false); // Tells That this product is no longer available
+        } catch (NullPointerException e) {
+            throw new RuntimeException(e);
+        }
+
     }
     @Transactional
     public Product lockProduct(int id){

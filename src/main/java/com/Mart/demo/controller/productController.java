@@ -1,10 +1,9 @@
 package com.Mart.demo.controller;
-import com.Mart.demo.model.Delivery;
+import com.Mart.demo.exceptions.productNotFound;
 import com.Mart.demo.model.Product;
 import com.Mart.demo.model.User;
-import com.Mart.demo.model.dto.DeliveryResponse;
-import com.Mart.demo.model.dto.ProductCreate;
-import com.Mart.demo.model.dto.UserInfo;
+import com.Mart.demo.model.dto.deliveryDto.DeliveryResponse;
+import com.Mart.demo.model.dto.productDto.ProductCreate;
 import com.Mart.demo.service.DeliveryService;
 import com.Mart.demo.service.ProductService;
 import com.Mart.demo.service.UserService;
@@ -44,7 +43,7 @@ public class productController {
         if(prod != null)
             return ResponseEntity.ok(prod);
         else
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+            throw new productNotFound(" Product Not Found ");
     }
 
     @PostMapping("/product")
@@ -60,12 +59,9 @@ public class productController {
 
     @GetMapping("product/{productId}/image")
     public ResponseEntity<byte[]> productImage(@PathVariable int productId){
-        try{
-            Product product = productService.getProduct(productId);
-            return new ResponseEntity<>(product.getImage(),HttpStatus.OK);
-        }catch (NullPointerException e){
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        Product product = productService.getProduct(productId);
+        if(product==null) throw new productNotFound("Product Not Found at "+ productId);
+        return new ResponseEntity<>(product.getImage(),HttpStatus.OK);
     }
 
     @PutMapping("/product/{id}")
@@ -81,14 +77,8 @@ public class productController {
 
     @DeleteMapping("/product/{id}")
     public ResponseEntity<String> deletedProduct(@PathVariable int id){
-        Product deltedProduct = productService.getProduct(id);
-        if(deltedProduct!=null){
-            productService.deleteProduct(deltedProduct);
+            productService.deleteProduct(id);
             return new ResponseEntity<>("Deleted",HttpStatus.OK);
-        }
-        else{
-            return new ResponseEntity<>("Not Deleted",HttpStatus.BAD_REQUEST);
-        }
     }
 
     @PostMapping("/checkout/{pid}/{uid}")

@@ -1,6 +1,5 @@
 package com.Mart.demo.model;
 
-import com.Mart.demo.model.dto.UserInfo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

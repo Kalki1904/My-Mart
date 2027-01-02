@@ -1,7 +1,4 @@
-package com.Mart.demo.model.dto;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.persistence.Lob;
+package com.Mart.demo.model.dto.productDto;
 
 import java.math.BigDecimal;
 import java.util.Date;

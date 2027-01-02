@@ -1,10 +1,10 @@
 package com.Mart.demo.controller;
 
 import com.Mart.demo.model.User;
-import com.Mart.demo.model.dto.AuthResp;
-import com.Mart.demo.model.dto.UserAuth;
-import com.Mart.demo.model.dto.UserCreate;
-import com.Mart.demo.model.dto.UserInfo;
+import com.Mart.demo.model.dto.userDto.AuthResp;
+import com.Mart.demo.model.dto.userDto.UserAuth;
+import com.Mart.demo.model.dto.userDto.UserCreate;
+import com.Mart.demo.model.dto.userDto.UserInfo;
 import com.Mart.demo.service.JwtService;
 import com.Mart.demo.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.xml.crypto.Data;
 import java.util.List;
 
 @RestController

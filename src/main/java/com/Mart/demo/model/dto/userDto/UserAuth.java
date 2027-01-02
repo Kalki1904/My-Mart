@@ -1,7 +1,4 @@
-package com.Mart.demo.model.dto;
-
-import lombok.Data;
-
+package com.Mart.demo.model.dto.userDto;
 
 
 public record UserAuth(
