@@ -20,8 +20,9 @@ pipeline {
                 withCredentials([
                     string(credentialsId:my-mart-db-username,variable:SQL_USERNAME)
                     string(credentialsId:my-mart-db-password,variable:SQL_PASSWORD)
-                ])
-                sh 'mvn test'
+                ]){
+                    sh 'mvn test'
+                }
             }
         }
     }
