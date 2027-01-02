@@ -8,6 +8,7 @@ services:
       depends_on:
         - database
 
+
     database:
       image: 'postgres'
       env_file:
