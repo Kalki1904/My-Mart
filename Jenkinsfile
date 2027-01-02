@@ -35,11 +35,18 @@ pipeline {
 
         success {
             echo 'Mart build successful!'
-            withEnv(['DB_URL=jdbc:postgresql://database:5432/mart']){
-                sh '''
-                    docker compose up --build
-                '''
-            }
+
+            withCredentials([
+                string(credentialsId:'my-mart-db-username',variable:'SQL_USERNAME'),
+                string(credentialsId:'my-mart-db-password',variable:'SQL_PASSWORD'),
+                string(credentialsId:'jwt-secret',variable:'JWT_SECRET')
+            ]){
+                withEnv(['DB_URL=jdbc:postgresql://database:5432/mart']){
+                    sh '''
+                        docker compose up --build
+                    '''
+              }
+          }
 
         }
 
