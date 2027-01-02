@@ -35,12 +35,12 @@ pipeline {
 
         success {
             echo 'Mart build successful!'
-            environment{
-                DB_URL='jdbc:postgresql://database:5432/mart'
+            withEnv(['DB_URL=jdbc:postgresql://database:5432/mart']){
+                sh '''
+                    docker compose up --build
+                '''
             }
-            sh '''
-                docker compose up --build
-            '''
+
         }
 
         failure {
